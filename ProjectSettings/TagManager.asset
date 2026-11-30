@@ -5,6 +5,7 @@ TagManager:
   serializedVersion: 3
   tags:
   - Bird
+  - Foreground
   layers:
   - Default
   - TransparentFX
