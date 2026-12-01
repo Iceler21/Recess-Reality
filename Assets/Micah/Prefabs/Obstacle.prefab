@@ -177,8 +177,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FollowMovement
   target: {fileID: 0}
-  speed: 1.5
+  speed: 0.5
   offset: {x: 0, y: 0, z: 0}
+  followRange: 10
 --- !u!50 &5640314323855251243
 Rigidbody2D:
   serializedVersion: 5

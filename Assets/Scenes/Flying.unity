@@ -615,6 +615,7 @@ MonoBehaviour:
   target: {fileID: 825415029}
   speed: 5
   offset: {x: 0, y: 0, z: -20}
+  followRange: 10
 --- !u!114 &617706014
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -702,7 +703,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 4.27
+  orthographic size: 5.1
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -1274,7 +1275,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5735103040617742854, guid: 0105c85239def42408e51c0085c0b3d9, type: 3}
       propertyPath: m_Name
-      value: Player Sprite
+      value: Player
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

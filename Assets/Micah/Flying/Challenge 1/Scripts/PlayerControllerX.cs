@@ -5,6 +5,12 @@ using UnityEngine.SceneManagement;
 
 public class PlayerControllerX : MonoBehaviour
 {
+    // Sprite-changing fields
+    [SerializeField] private SpriteRenderer spriteRenderer;
+    [SerializeField] private Sprite[] characterSprites;
+
+
+    // Rest of the variables
     public float speed;
     public float rotationSpeed;
     public float verticalInput;
@@ -18,6 +24,19 @@ public class PlayerControllerX : MonoBehaviour
     public float boostDuration = 2.5f;
     private float boostEndTime = 0f;
 
+    // Delays
+    public float resetDelay = 1.5f;
+    private bool isCrashed = false;
+
+    // Awake for sprite
+    private void Awake()
+    {
+        if (spriteRenderer == null)
+        {
+            spriteRenderer = GetComponent<SpriteRenderer>();
+        }
+    }
+    
     // Start is called before the first frame update
     void Start()
     {
@@ -27,6 +46,7 @@ public class PlayerControllerX : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (isCrashed) return;
         xPos = transform.position.x;
         // get the user's vertical input
         verticalInput = Input.GetAxis("Vertical");
@@ -46,13 +66,34 @@ public class PlayerControllerX : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (isCrashed) return;
         rb.linearVelocity = transform.right * (speed + extraSpeed);
         rb.MoveRotation(rb.rotation + verticalInput * rotationSpeed * Time.fixedDeltaTime);
     }
 
+    public void SwitchToSecondSprite()
+    {
+        if (characterSprites != null && characterSprites.Length > 1)
+        {
+            spriteRenderer.sprite = characterSprites[1];
+        }
+    }
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        SceneManager.LoadScene(SceneToLoad);
+        if (isCrashed) return;
+        StartCoroutine(CrashAndReset());
+    }
+
+    private IEnumerator CrashAndReset()
+    {
+        isCrashed = true;
+        SwitchToSecondSprite();
+
+        rb.bodyType = RigidbodyType2D.Static;
+
+        yield return new WaitForSeconds(resetDelay);
+
+        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 }
