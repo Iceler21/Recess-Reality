@@ -9,7 +9,7 @@ public class ItemInstance : MonoBehaviour
 
     private SpriteRenderer _sprt;
 
-    private void Awake()
+    private void OnEnable()
     {
         _sprt = GetComponent<SpriteRenderer>();
         _sprt.sprite = data.sprite;

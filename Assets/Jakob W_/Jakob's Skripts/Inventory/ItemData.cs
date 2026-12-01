@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 [CreateAssetMenu(fileName = "New Item Data", menuName = "Scritable Objects/ItemData")]
 public class ItemData : ScriptableObject
@@ -6,5 +7,6 @@ public class ItemData : ScriptableObject
     public Sprite sprite;
     [TextArea] public string description;
 
+    public UnityEvent itemBehavior;
 
 }
