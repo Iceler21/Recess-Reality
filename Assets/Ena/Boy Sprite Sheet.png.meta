@@ -1,35 +1,7 @@
 fileFormatVersion: 2
-<<<<<<< HEAD
 guid: 5e7d8096cd93d7d4e8872ee75bfa2515
-=======
-guid: 909da362bbd5b9541852e3b9c24808ce
->>>>>>> 3c8797f34baf0c580b05b1058c129cf5273804b7
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: 8795789334432829021
-    second: Boy Sprite Sheet_0
-  - first:
-      213: 7718046266936787429
-    second: Boy Sprite Sheet_1
-  - first:
-      213: 5234773606247361175
-    second: Boy Sprite Sheet_2
-  - first:
-      213: 3876907502895411338
-    second: Boy Sprite Sheet_3
-  - first:
-      213: 7628050788711208538
-    second: Boy Sprite Sheet_4
-  - first:
-      213: -4484667960119350451
-    second: Boy Sprite Sheet_5
-  - first:
-      213: -7554660608502865781
-    second: Boy Sprite Sheet_6
-  - first:
-      213: -8962541303623654914
-    second: Boy Sprite Sheet_7
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -62,16 +34,12 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-<<<<<<< HEAD
-    filterMode: 1
-=======
     filterMode: 0
->>>>>>> 3c8797f34baf0c580b05b1058c129cf5273804b7
     aniso: 1
     mipBias: 0
     wrapU: 1
     wrapV: 1
-    wrapW: 1
+    wrapW: 0
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
@@ -95,20 +63,16 @@ TextureImporter:
   compressionQualitySet: 0
   textureFormatSet: 0
   ignorePngGamma: 0
-  applyGammaDecoding: 0
+  applyGammaDecoding: 1
   swizzle: 50462976
-  cookieLightType: 0
+  cookieLightType: 2
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-<<<<<<< HEAD
-    textureCompression: 1
-=======
     textureCompression: 0
->>>>>>> 3c8797f34baf0c580b05b1058c129cf5273804b7
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -121,7 +85,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -134,7 +98,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -147,7 +111,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -162,20 +126,20 @@ TextureImporter:
       name: Boy Sprite Sheet_0
       rect:
         serializedVersion: 2
-        x: 7
-        y: 66
-        width: 18
-        height: 29
+        x: 0
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d5ec90e2ccbe01a70800000000000000
-      internalID: 8795789334432829021
+      spriteID: e3af464804ce36446af75e4054503547
+      internalID: 261166253
       vertices: []
       indices: 
       edges: []
@@ -184,20 +148,20 @@ TextureImporter:
       name: Boy Sprite Sheet_1
       rect:
         serializedVersion: 2
-        x: 39
-        y: 66
-        width: 18
-        height: 28
+        x: 32
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 5e10cc410320c1b60800000000000000
-      internalID: 7718046266936787429
+      spriteID: 0d1edb1f33e42134cb9f2e5e4ddd5f05
+      internalID: -1710763157
       vertices: []
       indices: 
       edges: []
@@ -206,20 +170,20 @@ TextureImporter:
       name: Boy Sprite Sheet_2
       rect:
         serializedVersion: 2
-        x: 7
-        y: 34
-        width: 18
-        height: 29
+        x: 0
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 79ae6ff1cd6a5a840800000000000000
-      internalID: 5234773606247361175
+      spriteID: 1e2e2d2987e73df4eb85e59454c50e20
+      internalID: 594216486
       vertices: []
       indices: 
       edges: []
@@ -228,20 +192,20 @@ TextureImporter:
       name: Boy Sprite Sheet_3
       rect:
         serializedVersion: 2
-        x: 39
-        y: 34
-        width: 18
-        height: 29
+        x: 32
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a80b02945da8dc530800000000000000
-      internalID: 3876907502895411338
+      spriteID: 15a72b868026a55428ac780139d3509d
+      internalID: -2036594588
       vertices: []
       indices: 
       edges: []
@@ -250,20 +214,20 @@ TextureImporter:
       name: Boy Sprite Sheet_4
       rect:
         serializedVersion: 2
-        x: 7
-        y: 2
-        width: 18
-        height: 28
+        x: 0
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a5615c5f6c74cd960800000000000000
-      internalID: 7628050788711208538
+      spriteID: 8bb4ff7f3d9faac48949162253d0d6f4
+      internalID: 504193694
       vertices: []
       indices: 
       edges: []
@@ -272,20 +236,20 @@ TextureImporter:
       name: Boy Sprite Sheet_5
       rect:
         serializedVersion: 2
-        x: 39
-        y: 2
-        width: 18
-        height: 29
+        x: 32
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d4ba285404243c1c0800000000000000
-      internalID: -4484667960119350451
+      spriteID: b08057473ddd06342bb1113708ae2076
+      internalID: 560665990
       vertices: []
       indices: 
       edges: []
@@ -294,20 +258,20 @@ TextureImporter:
       name: Boy Sprite Sheet_6
       rect:
         serializedVersion: 2
-        x: 71
-        y: 2
-        width: 18
-        height: 29
+        x: 64
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: b80ec8fe334782790800000000000000
-      internalID: -7554660608502865781
+      spriteID: b569a273024315d43be2078e9b2c1dda
+      internalID: 1984188601
       vertices: []
       indices: 
       edges: []
@@ -316,20 +280,20 @@ TextureImporter:
       name: Boy Sprite Sheet_7
       rect:
         serializedVersion: 2
-        x: 103
-        y: 2
-        width: 18
-        height: 28
+        x: 96
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: ef1eeb08b28ae9380800000000000000
-      internalID: -8962541303623654914
+      spriteID: 8dc6973a3ac8bea4d8607e8874ab1ecf
+      internalID: 2144887085
       vertices: []
       indices: 
       edges: []
@@ -338,7 +302,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 4d1a36c38fc45ed49871a72ea1771107
     internalID: 0
     vertices: []
     indices: 
@@ -346,16 +310,18 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":3.0},"gridSpriteSize":{"x":32.0,"y":32.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Boy Sprite Sheet_0: 8795789334432829021
-      Boy Sprite Sheet_1: 7718046266936787429
-      Boy Sprite Sheet_2: 5234773606247361175
-      Boy Sprite Sheet_3: 3876907502895411338
-      Boy Sprite Sheet_4: 7628050788711208538
-      Boy Sprite Sheet_5: -4484667960119350451
-      Boy Sprite Sheet_6: -7554660608502865781
-      Boy Sprite Sheet_7: -8962541303623654914
+      Boy Sprite Sheet_0: 261166253
+      Boy Sprite Sheet_1: -1710763157
+      Boy Sprite Sheet_2: 594216486
+      Boy Sprite Sheet_3: -2036594588
+      Boy Sprite Sheet_4: 504193694
+      Boy Sprite Sheet_5: 560665990
+      Boy Sprite Sheet_6: 1984188601
+      Boy Sprite Sheet_7: 2144887085
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,35 +1,7 @@
 fileFormatVersion: 2
-<<<<<<< HEAD
 guid: c95ab0cb10047ad42b626686cb13d2e4
-=======
-guid: 7714c18c1bef76e4d9cc444bb1b37b10
->>>>>>> 3c8797f34baf0c580b05b1058c129cf5273804b7
 TextureImporter:
-  internalIDToNameTable:
-  - first:
-      213: 7178203122398646656
-    second: Girl Sprite Sheet_0
-  - first:
-      213: 3475195034260379916
-    second: Girl Sprite Sheet_1
-  - first:
-      213: -6339053910554839406
-    second: Girl Sprite Sheet_2
-  - first:
-      213: 7194997117931258634
-    second: Girl Sprite Sheet_3
-  - first:
-      213: -2630779294085007908
-    second: Girl Sprite Sheet_4
-  - first:
-      213: 6473926029123457293
-    second: Girl Sprite Sheet_5
-  - first:
-      213: -3637787002547041907
-    second: Girl Sprite Sheet_6
-  - first:
-      213: 4706328702841474962
-    second: Girl Sprite Sheet_7
+  internalIDToNameTable: []
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -62,16 +34,12 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-<<<<<<< HEAD
-    filterMode: 1
-=======
     filterMode: 0
->>>>>>> 3c8797f34baf0c580b05b1058c129cf5273804b7
     aniso: 1
     mipBias: 0
     wrapU: 1
     wrapV: 1
-    wrapW: 1
+    wrapW: 0
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
@@ -95,20 +63,16 @@ TextureImporter:
   compressionQualitySet: 0
   textureFormatSet: 0
   ignorePngGamma: 0
-  applyGammaDecoding: 0
+  applyGammaDecoding: 1
   swizzle: 50462976
-  cookieLightType: 0
+  cookieLightType: 2
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-<<<<<<< HEAD
-    textureCompression: 1
-=======
     textureCompression: 0
->>>>>>> 3c8797f34baf0c580b05b1058c129cf5273804b7
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -121,7 +85,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -134,7 +98,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -147,7 +111,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -162,20 +126,20 @@ TextureImporter:
       name: Girl Sprite Sheet_0
       rect:
         serializedVersion: 2
-        x: 1
-        y: 66
-        width: 27
-        height: 27
+        x: 0
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 081db2445b91e9360800000000000000
-      internalID: 7178203122398646656
+      spriteID: 89e0b19aa2d87d54d8112bbb8841cc06
+      internalID: 2135801267
       vertices: []
       indices: 
       edges: []
@@ -184,20 +148,20 @@ TextureImporter:
       name: Girl Sprite Sheet_1
       rect:
         serializedVersion: 2
-        x: 33
-        y: 66
-        width: 27
-        height: 26
+        x: 32
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: c099a46a87f5a3030800000000000000
-      internalID: 3475195034260379916
+      spriteID: 0db32f386c705dd499df7318c84fa3fa
+      internalID: -1140965865
       vertices: []
       indices: 
       edges: []
@@ -206,20 +170,20 @@ TextureImporter:
       name: Girl Sprite Sheet_2
       rect:
         serializedVersion: 2
-        x: 1
-        y: 34
-        width: 27
-        height: 27
+        x: 0
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 296f359dd082708a0800000000000000
-      internalID: -6339053910554839406
+      spriteID: b0fc35858c79523429237139f0f1dbaa
+      internalID: -541983238
       vertices: []
       indices: 
       edges: []
@@ -228,20 +192,20 @@ TextureImporter:
       name: Girl Sprite Sheet_3
       rect:
         serializedVersion: 2
-        x: 33
-        y: 34
-        width: 27
-        height: 27
+        x: 32
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: a03804e02c3c9d360800000000000000
-      internalID: 7194997117931258634
+      spriteID: 57a1a281e96ff9c4e843fa10cf177a09
+      internalID: -2029431499
       vertices: []
       indices: 
       edges: []
@@ -250,20 +214,20 @@ TextureImporter:
       name: Girl Sprite Sheet_4
       rect:
         serializedVersion: 2
-        x: 2
-        y: 2
-        width: 27
-        height: 26
+        x: 0
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: cd53c95ab289d7bd0800000000000000
-      internalID: -2630779294085007908
+      spriteID: b67f7121c9a2aaf40b0c8d615256d1c0
+      internalID: 1965604638
       vertices: []
       indices: 
       edges: []
@@ -272,20 +236,20 @@ TextureImporter:
       name: Girl Sprite Sheet_5
       rect:
         serializedVersion: 2
-        x: 34
-        y: 2
-        width: 27
-        height: 26
+        x: 32
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d011f045c6108d950800000000000000
-      internalID: 6473926029123457293
+      spriteID: 9353718adfb77df43be19a7821c36c93
+      internalID: -710935523
       vertices: []
       indices: 
       edges: []
@@ -294,20 +258,20 @@ TextureImporter:
       name: Girl Sprite Sheet_6
       rect:
         serializedVersion: 2
-        x: 66
-        y: 2
-        width: 27
-        height: 26
+        x: 64
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: d8986a8befbf38dc0800000000000000
-      internalID: -3637787002547041907
+      spriteID: c003820b3827a9b4cb8412d6abf805b4
+      internalID: -1660380967
       vertices: []
       indices: 
       edges: []
@@ -316,20 +280,20 @@ TextureImporter:
       name: Girl Sprite Sheet_7
       rect:
         serializedVersion: 2
-        x: 98
-        y: 2
-        width: 27
-        height: 26
+        x: 96
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 29f4711250d305140800000000000000
-      internalID: 4706328702841474962
+      spriteID: f984c40f48c2c7841b3e1603330fbc5e
+      internalID: -458527135
       vertices: []
       indices: 
       edges: []
@@ -338,7 +302,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 4e43b20eee51ef0459c33724bb117bf1
     internalID: 0
     vertices: []
     indices: 
@@ -346,16 +310,18 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":3.0},"gridSpriteSize":{"x":32.0,"y":32.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Girl Sprite Sheet_0: 7178203122398646656
-      Girl Sprite Sheet_1: 3475195034260379916
-      Girl Sprite Sheet_2: -6339053910554839406
-      Girl Sprite Sheet_3: 7194997117931258634
-      Girl Sprite Sheet_4: -2630779294085007908
-      Girl Sprite Sheet_5: 6473926029123457293
-      Girl Sprite Sheet_6: -3637787002547041907
-      Girl Sprite Sheet_7: 4706328702841474962
+      Girl Sprite Sheet_0: 2135801267
+      Girl Sprite Sheet_1: -1140965865
+      Girl Sprite Sheet_2: -541983238
+      Girl Sprite Sheet_3: -2029431499
+      Girl Sprite Sheet_4: 1965604638
+      Girl Sprite Sheet_5: -710935523
+      Girl Sprite Sheet_6: -1660380967
+      Girl Sprite Sheet_7: -458527135
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
