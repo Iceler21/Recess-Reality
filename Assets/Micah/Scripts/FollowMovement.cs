@@ -23,13 +23,3 @@ public class FollowMovement : MonoBehaviour
         }
     }
 }
-
-
-/*
-
-if (target != null && Vector2.Distance(transform.position, target.transform.position) <= followRange)
-{
-    ImCloseToYou = true;
-}
-
-*/
