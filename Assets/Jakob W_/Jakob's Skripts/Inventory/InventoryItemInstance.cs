@@ -12,7 +12,7 @@ public class InventoryItemInstance : MonoBehaviour
     public void OnEnable()
     {
         _image = GetComponent<Image>();
-        _image.sprite = data.sprite;
+        _image.sprite = data.sprte;
     }
 
     public void Use()
