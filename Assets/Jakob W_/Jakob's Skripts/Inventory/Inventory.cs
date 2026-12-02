@@ -14,9 +14,7 @@ public class Inventory : MonoBehaviour
     private void Awake()
     {
         slots = GetComponentsInChildren<InventorySlot>(true);
-
     }
-
 
     public void OpenInventory()
     {
@@ -54,7 +52,7 @@ public class Inventory : MonoBehaviour
 
         for (int i = 0; i < slots.Length; ++i)
         {
-            slots[i].SetItem(i <= Items.Count ? Items[i] : null);
+            slots[i].SetItem(i < Items.Count ? Items[i] : null);
         }
 
     }
