@@ -54,7 +54,7 @@ public class Inventory : MonoBehaviour
 
         for (int i = 0; i < slots.Length; ++i)
         {
-            slots[i].SetItem(i <= Items.Count -1 ? Items[i] : null);
+            slots[i].SetItem(i <= Items.Count ? Items[i] : null);
         }
 
     }

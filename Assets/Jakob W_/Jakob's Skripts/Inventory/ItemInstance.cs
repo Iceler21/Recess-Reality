@@ -12,7 +12,8 @@ public class ItemInstance : MonoBehaviour
     private void OnEnable()
     {
         _sprt = GetComponent<SpriteRenderer>();
-        _sprt.sprite = data.sprite;
+        //_sprt.sprite = data.sprte;
+        data.sprte = _sprt.sprite;
     }
 
     
