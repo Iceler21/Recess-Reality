@@ -301,7 +301,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 224804715}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1320161453}
+        m_TargetAssemblyTypeName: WarpSceneTransition, Assembly-CSharp
+        m_MethodName: StartGameWithWarp
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &224804715
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5866,6 +5878,7 @@ GameObject:
   - component: {fileID: 1320161449}
   - component: {fileID: 1320161448}
   - component: {fileID: 1320161452}
+  - component: {fileID: 1320161453}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -5973,8 +5986,8 @@ MonoBehaviour:
   fadeOverlayObject: {fileID: 564412796}
   fadeInDelay: 2
   fadeInDuration: 6
-  fadeOutDelay: 2
-  fadeOutDuration: 5
+  fadeOutDelay: 1
+  fadeOutDuration: 2
   titleObject: {fileID: 856535954}
   startButtonObject: {fileID: 224804712}
   creditsButtonObject: {fileID: 393551540}
@@ -5984,6 +5997,25 @@ MonoBehaviour:
   creditsDelay: 7
   quitDelay: 8
   nextSceneName: GameScene
+--- !u!114 &1320161453
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1320161447}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 189f45e9a0304f148a8ecae14d5511bb, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WarpSceneTransition
+  postProcessVolume: {fileID: 368419135}
+  nextSceneName: Flying
+  defaultIntensity: 0
+  defaultScale: 1
+  transitionDuration: 0.4
+  targetIntensity: -1
+  targetScale: 0.01
 --- !u!1 &1463285295
 GameObject:
   m_ObjectHideFlags: 0
@@ -6205,7 +6237,19 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1753793222}
   m_OnClick:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 1320161452}
+        m_TargetAssemblyTypeName: StartScreenManager, Assembly-CSharp
+        m_MethodName: OnQuitButtonClicked
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &1753793222
 MonoBehaviour:
   m_ObjectHideFlags: 0
