@@ -4,6 +4,13 @@ public class CameraController : MonoBehaviour
 {
     public GameObject target;
     public float cameraSpeed = 5f;
+    private float zoom;
+    private Camera cam;
+    private float zoomMultiplier = 4f;
+    private float minZoom = 2f;
+    private float maxZoom = 8f;
+    private float velocity = 0f;
+    private float smoothTime = 0.25f;
     public Vector3 camOffset = new Vector3(0f, 0f, -10f);
 
     void LateUpdate()
@@ -15,5 +22,17 @@ public class CameraController : MonoBehaviour
 
             transform.position = Vector3.Lerp(transform.position, desiredPosition, Time.deltaTime * cameraSpeed);
         }
+    }
+    void Start()
+    {
+        cam = GetComponent<Camera>();
+        zoom = cam.orthographicSize;
+    }
+    void Update()
+    {
+        float scroll = Input.GetAxis("Mouse ScrollWheel");
+        zoom -= scroll * zoomMultiplier;
+        zoom = Mathf.Clamp(zoom, minZoom, maxZoom);
+        cam.orthographicSize = Mathf.SmoothDamp(cam.orthographicSize, zoom, ref velocity, smoothTime);
     }
 }
