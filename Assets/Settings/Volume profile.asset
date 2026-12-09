@@ -41,8 +41,8 @@ MonoBehaviour:
     m_OverrideState: 1
     m_Value: {x: -0.4, y: 0.5}
   scale:
-    m_OverrideState: 1
-    m_Value: 1
+    m_OverrideState: 0
+    m_Value: 1.31
 --- !u!114 &6064931952513785279
 MonoBehaviour:
   m_ObjectHideFlags: 3
@@ -61,7 +61,7 @@ MonoBehaviour:
     m_Value: 1
   contrast:
     m_OverrideState: 1
-    m_Value: 70
+    m_Value: 60
   colorFilter:
     m_OverrideState: 0
     m_Value: {r: 1, g: 1, b: 1, a: 1}
