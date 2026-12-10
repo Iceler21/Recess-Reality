@@ -3,8 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class StartMenuOptions : MonoBehaviour
 {
-    public string SceneToLoad;
-    public void StartButton()
+    public void StartButton(string SceneToLoad)
     {
         Debug.Log("The game will now begin...");
         SceneManager.LoadScene(SceneToLoad);
