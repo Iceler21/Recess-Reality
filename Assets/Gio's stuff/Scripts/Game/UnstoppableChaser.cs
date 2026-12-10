@@ -14,7 +14,7 @@ public class UnstoppableChaser : MonoBehaviour
 
     [Header("Ground Detection")]
     [SerializeField] private LayerMask groundLayer;
-    [SerializeField] private float groundCheckDistance = 0.5f;
+    [SerializeField] private float groundCheckDistance = 0.25f;
     [SerializeField] private Transform feetPosition;
 
     [Header("Platform Destruction")]
@@ -24,6 +24,7 @@ public class UnstoppableChaser : MonoBehaviour
     private Rigidbody2D rb;
     private Collider2D monsterCollider;
     private float pauseTimer;
+    private bool hasDoneInitialLanding = false;
 
     private void Awake()
     {
@@ -39,8 +40,8 @@ public class UnstoppableChaser : MonoBehaviour
         switch (currentState)
         {
             case MonsterState.Falling:
-                HandleFalling();
                 DestroyOverlappingTiles();
+                HandleFalling();
                 break;
 
             case MonsterState.LandingPause:
@@ -52,8 +53,8 @@ public class UnstoppableChaser : MonoBehaviour
                 break;
 
             case MonsterState.Chasing:
-                HandleChasing();
                 DestroyOverlappingTiles();
+                HandleChasing();
                 break;
         }
     }
@@ -63,32 +64,73 @@ public class UnstoppableChaser : MonoBehaviour
         Vector2 nextPos = rb.position + Vector2.down * fallSpeed * Time.fixedDeltaTime;
         rb.MovePosition(nextPos);
 
-        // Raycast down from the monster's feet to find the main ground
-        RaycastHit2D hit = Physics2D.Raycast(feetPosition.position, Vector2.down, groundCheckDistance, groundLayer);
-        if (hit.collider != null)
+        if (IsOnSolidGround(out RaycastHit2D hit))
         {
-            // Snap cleanly to the ground surface
+            // Snap cleanly to the solid ground surface
             float offset = transform.position.y - feetPosition.position.y;
             rb.position = new Vector2(rb.position.x, hit.point.y + offset);
 
-            pauseTimer = landingPauseDuration;
-            currentState = MonsterState.LandingPause;
-            // TODO: Trigger Cinemachine screen shake & landing roar audio here
+            if (!hasDoneInitialLanding)
+            {
+                hasDoneInitialLanding = true;
+                pauseTimer = landingPauseDuration;
+                currentState = MonsterState.LandingPause;
+                // TODO: Trigger Cinemachine screen shake & landing roar audio here
+            }
+            else
+            {
+                // Keep chasing immediately after dropping off a ledge mid-chase
+                currentState = MonsterState.Chasing;
+            }
         }
     }
 
     private void HandleChasing()
     {
-        // Moves steadily to the right, ignoring all walls and platforms
+        // If there is no solid ground beneath the monster, start falling again
+        if (!IsOnSolidGround(out _))
+        {
+            currentState = MonsterState.Falling;
+            return;
+        }
+
+        // Moves steadily to the right, ignoring all walls and breakable platforms
         Vector2 nextPos = rb.position + Vector2.right * chaseSpeed * Time.fixedDeltaTime;
         rb.MovePosition(nextPos);
+    }
+
+    private bool IsOnSolidGround(out RaycastHit2D solidHit)
+    {
+        // BoxCast across the monster's width at its feet so it only falls when the whole body clears a ledge
+        Vector2 boxSize = new Vector2(monsterCollider.bounds.size.x * 0.8f, 0.1f);
+        RaycastHit2D[] hits = Physics2D.BoxCastAll(feetPosition.position, boxSize, 0f, Vector2.down, groundCheckDistance, groundLayer);
+
+        foreach (RaycastHit2D hit in hits)
+        {
+            if (hit.collider == null || hit.collider == monsterCollider) continue;
+
+            // Ignore breakable tiles so the monster smashes straight through breakable floors
+            if (breakableTilemap != null && hit.collider.gameObject == breakableTilemap.gameObject)
+            {
+                continue;
+            }
+
+            solidHit = hit;
+            return true;
+        }
+
+        solidHit = default;
+        return false;
     }
 
     private void DestroyOverlappingTiles()
     {
         if (breakableTilemap == null) return;
 
+        // Expand bounds slightly downward so the monster breaks breakable floor tiles right under its feet
         Bounds bounds = monsterCollider.bounds;
+        bounds.Expand(new Vector3(0.1f, 0.2f, 0f));
+
         Vector3Int minCell = breakableTilemap.WorldToCell(bounds.min);
         Vector3Int maxCell = breakableTilemap.WorldToCell(bounds.max);
 
@@ -99,14 +141,12 @@ public class UnstoppableChaser : MonoBehaviour
                 Vector3Int cellPos = new Vector3Int(x, y, minCell.z);
                 if (breakableTilemap.HasTile(cellPos))
                 {
-                    // Spawn falling rubble at the center of the destroyed tile
                     Vector3 worldPos = breakableTilemap.GetCellCenterWorld(cellPos);
                     if (tileDebrisPrefab != null)
                     {
                         Instantiate(tileDebrisPrefab, worldPos, Quaternion.identity);
                     }
 
-                    // Erase the tile
                     breakableTilemap.SetTile(cellPos, null);
                 }
             }
@@ -117,7 +157,6 @@ public class UnstoppableChaser : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            // Trigger player defeat / restart sequence
             Debug.Log("Player caught by the monster!");
         }
     }
