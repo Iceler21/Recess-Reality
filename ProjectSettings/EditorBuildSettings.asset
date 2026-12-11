@@ -29,5 +29,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Emo.unity
     guid: e4ae287e510edaf4cbcd3e0d8949d7f2
+  - enabled: 1
+    path: Assets/Micah/Debug.unity
+    guid: b39005b09a88f5643995a101f242264d
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
