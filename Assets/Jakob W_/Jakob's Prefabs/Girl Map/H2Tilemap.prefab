@@ -16940,7 +16940,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65cb35ce4ce6fa04794dafeb6574ed43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TestProceduralGeneration
-  width: 50
+  width: 54
   height: 0
   Range: 1
   Rooms:

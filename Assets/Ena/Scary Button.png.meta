@@ -1,5 +1,9 @@
 fileFormatVersion: 2
+<<<<<<< HEAD
 guid: c660bffdf8d30ba4ab3c152fe8abab5a
+=======
+guid: 3e165eeb1e9ab7c4485072be1145f7e9
+>>>>>>> 5ccdc3ec575698168149e979d225a72050e65143
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -37,7 +41,11 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
+<<<<<<< HEAD
     filterMode: 0
+=======
+    filterMode: 1
+>>>>>>> 5ccdc3ec575698168149e979d225a72050e65143
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -75,7 +83,11 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
+<<<<<<< HEAD
     textureCompression: 0
+=======
+    textureCompression: 1
+>>>>>>> 5ccdc3ec575698168149e979d225a72050e65143
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0

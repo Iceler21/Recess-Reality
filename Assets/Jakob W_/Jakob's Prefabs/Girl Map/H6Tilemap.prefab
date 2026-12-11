@@ -15930,8 +15930,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65cb35ce4ce6fa04794dafeb6574ed43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TestProceduralGeneration
-  width: 50
+  width: 54
   height: 0
   Range: 1
-  Rooms: []
+  Rooms:
+  - {fileID: 5487610525990338176, guid: 39aa692277d1b1640848f9b4d4c6abb1, type: 3}
+  - {fileID: 8813384436617980242, guid: 3f75ed7e24679624c92077ec5ba52f08, type: 3}
+  - {fileID: 2412804474041338972, guid: 28696a9b7b54fa643ac61807c5785d8b, type: 3}
+  - {fileID: 4125721970539585466, guid: 72180a36c351db54cbebe0d6a5bc8e83, type: 3}
+  - {fileID: 1029062831387444882, guid: 02279c152b0ac4e4786e073381213ab8, type: 3}
+  - {fileID: 3703048628902754130, guid: 396db7d8a9a29624fa15ae9990fc21aa, type: 3}
+  - {fileID: 1387410440588717756, guid: a917af2d891c20747bf899b7a89d7370, type: 3}
+  - {fileID: 4083490743587111678, guid: f6631d4349f9ad644a5389c266f78875, type: 3}
+  - {fileID: 550215308019481573, guid: 34794b3918f821640b08ef42f7f4d8e6, type: 3}
+  - {fileID: 5752042809472224527}
   Grid: {fileID: 0}

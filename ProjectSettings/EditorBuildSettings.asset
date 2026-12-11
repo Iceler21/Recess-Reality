@@ -4,6 +4,7 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
+<<<<<<< HEAD
   m_Scenes:
   - enabled: 1
     path: Assets/Gio's stuff/Scenes/Title Screen.unity
@@ -11,4 +12,7 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Flying.unity
     guid: ff55c486cb5932147bbecfe0430ea6c3
+=======
+  m_Scenes: []
+>>>>>>> 5ccdc3ec575698168149e979d225a72050e65143
   m_configObjects: {}

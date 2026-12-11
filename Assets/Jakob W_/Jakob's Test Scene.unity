@@ -3770,7 +3770,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 98a1567d90536334a92cae6f966d8798, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inventory
-  inventory: {fileID: 0}
+  inventory: {fileID: 653516425}
 --- !u!50 &1592997234
 Rigidbody2D:
   serializedVersion: 5
