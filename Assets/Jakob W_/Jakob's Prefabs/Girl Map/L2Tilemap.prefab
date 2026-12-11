@@ -2160,8 +2160,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65cb35ce4ce6fa04794dafeb6574ed43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TestProceduralGeneration
-  width: 50
+  width: 54
   height: 0
   Range: 1
-  Rooms: []
+  Rooms:
+  - {fileID: 4582181807011784998, guid: a63fdb74d95b1b34a9ede22672af44cb, type: 3}
+  - {fileID: 3861168313944252180, guid: 7254daa90004a004cbc902c24a5e0848, type: 3}
+  - {fileID: 2499085594784644297, guid: 3fb1bb0f0f0d5e24798aad550bb8b981, type: 3}
+  - {fileID: 1359222269251894177}
+  - {fileID: 535304124128468606, guid: b8659d12bfa527041a54bc99e36f3e6e, type: 3}
+  - {fileID: 401998099552055429, guid: 249e8c79bb56dd64f970f38c1553f916, type: 3}
+  - {fileID: 3581735278996798896, guid: 41a68b9affd193740bd489771a1881ca, type: 3}
   Grid: {fileID: 0}
