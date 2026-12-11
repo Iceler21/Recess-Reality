@@ -1,34 +1,10 @@
 fileFormatVersion: 2
-guid: bbecd15a066584b4d8e99ed2b1640a1c
+guid: 35da19af89a182b4bbb2b5302cfdf34a
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5344808682979068031
-    second: torn-white-paper-texture-with-rough-edges-and-blank-space-isolated-on-transparent-background-png_0
-  - first:
-      213: -85987135891454019
-    second: torn-white-paper-texture-with-rough-edges-and-blank-space-isolated-on-transparent-background-png_1
-  - first:
-      213: 9112665477765949093
-    second: torn-white-paper-texture-with-rough-edges-and-blank-space-isolated-on-transparent-background-png_2
-  - first:
-      213: -8360961259449766175
-    second: torn-white-paper-texture-with-rough-edges-and-blank-space-isolated-on-transparent-background-png_3
-  - first:
-      213: 7554209053367263093
-    second: torn-white-paper-texture-with-rough-edges-and-blank-space-isolated-on-transparent-background-png_4
-  - first:
-      213: 7436238388486351677
-    second: torn-white-paper-texture-with-rough-edges-and-blank-space-isolated-on-transparent-background-png_5
-  - first:
-      213: 3179576180400688702
-    second: torn-white-paper-texture-with-rough-edges-and-blank-space-isolated-on-transparent-background-png_6
-  - first:
-      213: -937172339312676088
-    second: torn-white-paper-texture-with-rough-edges-and-blank-space-isolated-on-transparent-background-png_7
-  - first:
-      213: -5439017819665293911
-    second: torn-white-paper-texture-with-rough-edges-and-blank-space-isolated-on-transparent-background-png_8
+      213: -5218248825538156269
+    second: Cupcake Button_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -48,7 +24,7 @@ TextureImporter:
     heightScale: 0.25
     normalMapFilter: 0
     flipGreenChannel: 0
-  isReadable: 1
+  isReadable: 0
   streamingMipmaps: 0
   streamingMipmapsPriority: 0
   vTOnly: 0
@@ -61,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -99,7 +75,7 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
-    textureCompression: 1
+    textureCompression: 0
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -150,23 +126,23 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: torn-white-paper-texture-with-rough-edges-and-blank-space-isolated-on-transparent-background-png_4
+      name: Cupcake Button_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 139
-        width: 980
-        height: 738
+        x: 29
+        y: 27
+        width: 45
+        height: 65
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 57fdef03c11f5d860800000000000000
-      internalID: 7554209053367263093
+      spriteID: 319e234375e0597b0800000000000000
+      internalID: -5218248825538156269
       vertices: []
       indices: 
       edges: []
@@ -175,7 +151,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 467adc40a8cd509489dc98441e19267d
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -185,15 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      torn-white-paper-texture-with-rough-edges-and-blank-space-isolated-on-transparent-background-png_0: 5344808682979068031
-      torn-white-paper-texture-with-rough-edges-and-blank-space-isolated-on-transparent-background-png_1: -85987135891454019
-      torn-white-paper-texture-with-rough-edges-and-blank-space-isolated-on-transparent-background-png_2: 9112665477765949093
-      torn-white-paper-texture-with-rough-edges-and-blank-space-isolated-on-transparent-background-png_3: -8360961259449766175
-      torn-white-paper-texture-with-rough-edges-and-blank-space-isolated-on-transparent-background-png_4: 7554209053367263093
-      torn-white-paper-texture-with-rough-edges-and-blank-space-isolated-on-transparent-background-png_5: 7436238388486351677
-      torn-white-paper-texture-with-rough-edges-and-blank-space-isolated-on-transparent-background-png_6: 3179576180400688702
-      torn-white-paper-texture-with-rough-edges-and-blank-space-isolated-on-transparent-background-png_7: -937172339312676088
-      torn-white-paper-texture-with-rough-edges-and-blank-space-isolated-on-transparent-background-png_8: -5439017819665293911
+      Cupcake Button_0: -5218248825538156269
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
