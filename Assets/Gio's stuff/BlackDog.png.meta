@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 1ce713a3d467fe74a9ffef80ba1dc699
+guid: 53f9f1cc4d5819f46b840931ce3738de
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3573036208370857778
-    second: download_0
+      213: 5691939331480307946
+    second: BlackDog_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -126,13 +126,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: download_0
+      name: BlackDog_0
       rect:
         serializedVersion: 2
-        x: 0
+        x: 401
         y: 0
-        width: 148
-        height: 148
+        width: 1867
+        height: 1968
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -141,8 +141,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 237bd813089f59130800000000000000
-      internalID: 3573036208370857778
+      spriteID: ae845ff2aa4ddfe40800000000000000
+      internalID: 5691939331480307946
       vertices: []
       indices: 
       edges: []
@@ -161,7 +161,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      download_0: 3573036208370857778
+      BlackDog_0: 5691939331480307946
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
