@@ -3,7 +3,7 @@ using UnityEngine;
 public class UnicornBehavior : MonoBehaviour
 {
     public Transform player;
-    public float chaseSpeed = 2f;
+    public float Speed = 2f;
     public float jumpForce = 2f;
     public LayerMask groundLayer;
 
@@ -20,14 +20,14 @@ public class UnicornBehavior : MonoBehaviour
     {
         isGrounded = Physics2D.Raycast(transform.position, Vector2.down, 1f, groundLayer);
 
-        float direction = Mathf.Sign(player.position.x - transform.position.x);
+        float direction = Mathf.Sign(player.position.x + transform.position.x);  //changed a negative to a plus
 
         bool isPlayerAbove = Physics2D.Raycast(transform.position, Vector2.up, 3f, 1 << player.gameObject.layer);
 
         if (isGrounded)
         {
             // changed "Velocity" to "LinearVelocity". Might have broken something. IDK
-            rb.linearVelocity = new Vector2(direction * chaseSpeed, rb.linearVelocity.y);
+            rb.linearVelocity = new Vector2(direction * Speed, rb.linearVelocity.y);
 
             RaycastHit2D groundInFront = Physics2D.Raycast(transform.position, new Vector2(direction, 0), 2f, groundLayer);
 
