@@ -39,11 +39,11 @@ TestProceduralGeneration : MonoBehaviour
         Vector3 spawnPosition = transform.position + new Vector3(Range * width, 0f, 1f);
         
 
-        Vector2 checkSize = new Vector2(width * 0.5f, 0.5f); 
+        Vector2 checkSize = new Vector2(width/2 * 0.5f, 0.5f); 
         Collider2D hit = Physics2D.OverlapBox(spawnPosition, checkSize, 0f);
         Debug.Log("well, i got this far");
         if (hit != null) 
-        { return; }
+        { Debug.Log("I Dont WANNA"); return; }
 
         Instantiate(element, spawnPosition, Quaternion.identity, Grid);
         Debug.Log("Its hitting");
