@@ -1,10 +1,16 @@
 fileFormatVersion: 2
+<<<<<<< HEAD
 guid: a23eda789f999d741b39e9f28d996ae3
 TextureImporter:
   internalIDToNameTable:
   - first:
       213: -4527515328278657765
     second: Island Asset_0
+=======
+guid: f6d16a0913affe544a3614989c59a6c0
+TextureImporter:
+  internalIDToNameTable: []
+>>>>>>> 52ccfd2a859dd22969c95ea318af61ebcc11a5f3
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -42,11 +48,19 @@ TextureImporter:
     mipBias: 0
     wrapU: 1
     wrapV: 1
+<<<<<<< HEAD
     wrapW: 1
   nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
   spriteMode: 2
+=======
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+>>>>>>> 52ccfd2a859dd22969c95ea318af61ebcc11a5f3
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -66,16 +80,26 @@ TextureImporter:
   compressionQualitySet: 0
   textureFormatSet: 0
   ignorePngGamma: 0
+<<<<<<< HEAD
   applyGammaDecoding: 0
   swizzle: 50462976
   cookieLightType: 0
+=======
+  applyGammaDecoding: 1
+  swizzle: 50462976
+  cookieLightType: 2
+>>>>>>> 52ccfd2a859dd22969c95ea318af61ebcc11a5f3
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
+<<<<<<< HEAD
     textureCompression: 1
+=======
+    textureCompression: 0
+>>>>>>> 52ccfd2a859dd22969c95ea318af61ebcc11a5f3
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -88,7 +112,11 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
+<<<<<<< HEAD
     textureCompression: 1
+=======
+    textureCompression: 0
+>>>>>>> 52ccfd2a859dd22969c95ea318af61ebcc11a5f3
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -101,7 +129,11 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
+<<<<<<< HEAD
     textureCompression: 1
+=======
+    textureCompression: 0
+>>>>>>> 52ccfd2a859dd22969c95ea318af61ebcc11a5f3
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -114,7 +146,11 @@ TextureImporter:
     maxTextureSize: 2048
     resizeAlgorithm: 0
     textureFormat: -1
+<<<<<<< HEAD
     textureCompression: 1
+=======
+    textureCompression: 0
+>>>>>>> 52ccfd2a859dd22969c95ea318af61ebcc11a5f3
     compressionQuality: 50
     crunchedCompression: 0
     allowsAlphaSplitting: 0
@@ -124,6 +160,7 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
+<<<<<<< HEAD
     sprites:
     - serializedVersion: 2
       name: Island Asset_0
@@ -147,11 +184,18 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+=======
+    sprites: []
+>>>>>>> 52ccfd2a859dd22969c95ea318af61ebcc11a5f3
     outline: []
     customData: 
     physicsShape: []
     bones: []
+<<<<<<< HEAD
     spriteID: 
+=======
+    spriteID: 5e97eb03825dee720800000000000000
+>>>>>>> 52ccfd2a859dd22969c95ea318af61ebcc11a5f3
     internalID: 0
     vertices: []
     indices: 
@@ -160,8 +204,12 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
+<<<<<<< HEAD
     nameFileIdTable:
       Island Asset_0: -4527515328278657765
+=======
+    nameFileIdTable: {}
+>>>>>>> 52ccfd2a859dd22969c95ea318af61ebcc11a5f3
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

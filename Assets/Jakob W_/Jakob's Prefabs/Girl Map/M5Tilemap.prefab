@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 9053341320155294877}
   - component: {fileID: 3850601700344106576}
   - component: {fileID: 4190622453748812599}
-  m_Layer: 0
+  m_Layer: 3
   m_Name: M5Tilemap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -5270,7 +5270,7 @@ BoxCollider2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -5350,7 +5350,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 65cb35ce4ce6fa04794dafeb6574ed43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TestProceduralGeneration
-  width: 54
+  width: 50
   height: 0
   Range: 1
   Rooms:
