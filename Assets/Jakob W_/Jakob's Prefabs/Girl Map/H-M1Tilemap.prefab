@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 6836372471583961511}
   - component: {fileID: 8461946244490695452}
   - component: {fileID: 597220635411415527}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: H-M1Tilemap
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -13200,7 +13200,7 @@ BoxCollider2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 64
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
