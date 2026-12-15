@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Micah/Debug.unity
+    guid: b39005b09a88f5643995a101f242264d
+  - enabled: 1
     path: Assets/Scenes/Dinosaur.unity
     guid: cca3568b386519641a3544ee04a89f04
   - enabled: 1
