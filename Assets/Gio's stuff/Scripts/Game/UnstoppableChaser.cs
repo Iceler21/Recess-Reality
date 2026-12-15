@@ -35,6 +35,9 @@ public class UnstoppableChaser : MonoBehaviour
     [SerializeField] private Tilemap breakableTilemap;
     [SerializeField] private GameObject tileDebrisPrefab;
 
+    [Header("Jumpyscary")]
+    [SerializeField] private MonsterJumpscareController jumpscareController;
+
     private Rigidbody2D rb;
     private BoxCollider2D bodyCollider;
     private Animator anim;
@@ -269,14 +272,6 @@ public class UnstoppableChaser : MonoBehaviour
             }
         }
     }
-
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        if (other.CompareTag("Player"))
-        {
-            Debug.Log("Player caught by the monster!");
-        }
-    }
     private void OnDrawGizmos()
     {
         if (feetPosition != null)
@@ -291,6 +286,17 @@ public class UnstoppableChaser : MonoBehaviour
             Vector2 currentTarget = playerTrail.pathQueue.Peek().position;
             Gizmos.DrawLine(transform.position, currentTarget);
             Gizmos.DrawWireSphere(currentTarget, waypointReachRadius);
+        }
+    }
+
+    private void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            if (jumpscareController != null)
+            {
+                jumpscareController.TriggerMonsterJumpscare();
+            }
         }
     }
 }
