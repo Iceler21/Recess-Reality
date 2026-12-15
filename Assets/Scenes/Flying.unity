@@ -1263,7 +1263,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 828788358546148103, guid: 0105c85239def42408e51c0085c0b3d9, type: 3}
       propertyPath: SceneToLoad
-      value: Opening
+      value: Plane Crash
       objectReference: {fileID: 0}
     - target: {fileID: 828788358546148103, guid: 0105c85239def42408e51c0085c0b3d9, type: 3}
       propertyPath: rotationSpeed
