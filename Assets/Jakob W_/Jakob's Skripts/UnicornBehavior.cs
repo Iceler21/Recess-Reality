@@ -5,12 +5,13 @@ public class UnicornBehavior : MonoBehaviour
     public Transform player;
     public float Speed = 2f;
     public float jumpForce = 2f;
+    public float scale = 1f;
     public LayerMask groundLayer;
 
     private Rigidbody2D rb;
     private bool isGrounded;
     private bool shouldJump;
-
+  
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -18,24 +19,23 @@ public class UnicornBehavior : MonoBehaviour
 
     void Update()
     {
-        isGrounded = Physics2D.Raycast(transform.position, Vector2.down, 1f, groundLayer);
+        isGrounded = Physics2D.Raycast(transform.position, Vector2.down, 0.5f * scale, groundLayer);
 
-        float direction = Mathf.Sign(player.position.x + transform.position.x);  //changed a negative to a plus
+        float direction = Mathf.Sign(player.position.x - transform.position.x);  //Note line for future possible edits
 
-        bool isPlayerAbove = Physics2D.Raycast(transform.position, Vector2.up, 3f, 1 << player.gameObject.layer);
+        bool isPlayerAbove = Physics2D.Raycast(transform.position, Vector2.up, 3f * scale, 1 << player.gameObject.layer);
 
         if (isGrounded)
         {
-            // changed "Velocity" to "LinearVelocity". Might have broken something. IDK
             rb.linearVelocity = new Vector2(direction * Speed, rb.linearVelocity.y);
 
-            RaycastHit2D groundInFront = Physics2D.Raycast(transform.position, new Vector2(direction, 0), 2f, groundLayer);
+            RaycastHit2D groundInFront = Physics2D.Raycast(transform.position, new Vector2(direction, 0), scale, groundLayer);
 
-            RaycastHit2D gapAhead = Physics2D.Raycast(transform.position + new Vector3(direction, 0, 0), Vector2.down, 2f, groundLayer);
+            RaycastHit2D gapAhead = Physics2D.Raycast(transform.position + new Vector3(direction * scale, 0, 0), Vector2.down, 2f * scale, groundLayer); Debug.Log("A GAP!");
 
-            RaycastHit2D platformAbove = Physics2D.Raycast(transform.position, Vector2.up, 3f, groundLayer);
+            RaycastHit2D platformAbove = Physics2D.Raycast(transform.position, Vector2.up, 3f * scale, groundLayer);
 
-            if (!groundInFront.collider && !gapAhead.collider)
+            if (!groundInFront.collider || !gapAhead.collider)
             {
                 shouldJump = true;
             }

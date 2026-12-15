@@ -4,17 +4,14 @@ using UnityEngine.Tilemaps;
 [RequireComponent(typeof(Rigidbody2D), typeof(BoxCollider2D))]
 public class UnstoppableChaser : MonoBehaviour
 {
-    private enum MonsterState { Falling, LandingPause, Chasing }
-    private MonsterState currentState = MonsterState.Falling;
+    private enum MonsterState { Waiting, Falling, LandingPause, Chasing }
+    private MonsterState currentState = MonsterState.Waiting;
 
-    [Header("Target & Breadcrumb Trail")]
+    [Header("Activation & Target")]
     [SerializeField] private Transform playerTarget;
     [SerializeField] private PlayerBreadcrumbTrail playerTrail;
-    [SerializeField] private float waypointReachRadius = 1.1f;
-  
-    [Header("Anti-Cheese & Smart Shortcuts")]
-    [SerializeField] private float catchUpSpeed = 13f;
-    [SerializeField] private float catchUpDistance = 12f;
+    [SerializeField] private float detectionRange = 14f;
+    [SerializeField] private float waypointReachRadius = 1.5f;
 
     [Header("Movement & Jump Settings")]
     [SerializeField] private float initialDropSpeed = 25f;
@@ -22,20 +19,26 @@ public class UnstoppableChaser : MonoBehaviour
     [SerializeField] private float jumpForce = 16f;
     [SerializeField] private Vector2 wallJumpForce = new Vector2(12f, 16f);
     [SerializeField] private float landingPauseDuration = 2f;
-    [SerializeField] private float jumpCooldown = 0.35f;
+    [SerializeField] private float jumpCooldown = 0.3f;
+
+    [Header("Anti-Cheese & Smart Shortcuts")]
+    [SerializeField] private float catchUpSpeed = 13f;
+    [SerializeField] private float catchUpDistance = 12f;
+
+    [Header("Stampede Crowd Behavior")]
+    [SerializeField] private LayerMask monsterLayer; // Set to "Monster" in Inspector
+    [SerializeField] private float crowdCheckRadius = 1.8f;
+    [SerializeField] private float stampedeHopForce = 12f;
+    [SerializeField] private float stampedeCooldown = 0.8f;
 
     [Header("Environment Checks")]
-    [SerializeField] private LayerMask solidGroundLayer; // ONLY "Ground"
+    [SerializeField] private LayerMask solidGroundLayer; // ONLY "Ground" (not Breakable)
     [SerializeField] private Transform feetPosition;
-    [SerializeField] private float groundCheckRadius = 0.25f;
-    [SerializeField] private Transform wallCheck;
-    [SerializeField] private float wallCheckRadius = 0.35f;
+    [SerializeField] private float groundCheckRadius = 0.15f;
 
-    [Header("Platform Destruction")]
+    [Header("Platform Destruction & Jumpscare")]
     [SerializeField] private Tilemap breakableTilemap;
     [SerializeField] private GameObject tileDebrisPrefab;
-
-    [Header("Jumpyscary")]
     [SerializeField] private MonsterJumpscareController jumpscareController;
 
     private Rigidbody2D rb;
@@ -45,6 +48,9 @@ public class UnstoppableChaser : MonoBehaviour
     private float pauseTimer;
     private float jumpTimer;
     private float wallJumpLockTimer;
+    private float waypointStuckTimer;
+    private float stampedeTimer;
+    private float pocketEscapeDir = 0f;
     private bool isFacingRight = true;
 
     private void Awake()
@@ -55,6 +61,11 @@ public class UnstoppableChaser : MonoBehaviour
 
         rb.bodyType = RigidbodyType2D.Dynamic;
         rb.freezeRotation = true;
+
+        // Slight individual variation so duplicates spread out naturally
+        chaseSpeed *= Random.Range(0.88f, 1.15f);
+        jumpForce *= Random.Range(0.92f, 1.1f);
+        stampedeTimer = Random.Range(0f, 0.5f);
     }
 
     private void Start()
@@ -80,11 +91,19 @@ public class UnstoppableChaser : MonoBehaviour
 
     private void FixedUpdate()
     {
-        DestroyOverlappingTiles();
-
         switch (currentState)
         {
+            case MonsterState.Waiting:
+                rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+                if (playerTarget != null && Vector2.Distance(transform.position, playerTarget.position) <= detectionRange)
+                {
+                    if (playerTrail != null) playerTrail.pathQueue.Clear();
+                    currentState = MonsterState.Falling;
+                }
+                break;
+
             case MonsterState.Falling:
+                DestroyOverlappingTiles();
                 rb.linearVelocity = new Vector2(0f, -initialDropSpeed);
                 if (IsGrounded())
                 {
@@ -95,6 +114,7 @@ public class UnstoppableChaser : MonoBehaviour
                 break;
 
             case MonsterState.LandingPause:
+                DestroyOverlappingTiles();
                 rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
                 pauseTimer -= Time.fixedDeltaTime;
                 if (pauseTimer <= 0f)
@@ -105,12 +125,11 @@ public class UnstoppableChaser : MonoBehaviour
                 break;
 
             case MonsterState.Chasing:
+                DestroyOverlappingTiles();
                 FollowPlayerTrail();
                 break;
         }
     }
-
-    private float waypointStuckTimer;
 
     private void FollowPlayerTrail()
     {
@@ -121,18 +140,15 @@ public class UnstoppableChaser : MonoBehaviour
 
         if (playerTrail != null && playerTrail.pathQueue.Count > 0)
         {
-            // 1. Line-of-Sight Shortcut: ONLY clear breadcrumbs if the monster sees the player
-            // AND the player is on the same floor height (not above a ceiling/platform!)
+            // 1. Line-of-Sight Shortcut: clear fake-out breadcrumbs if monster sees player on the same floor
             bool sameFloorHeight = Mathf.Abs(playerTarget.position.y - transform.position.y) < 1.5f;
             if (sameFloorHeight && !Physics2D.Linecast(bodyCollider.bounds.center, playerTarget.position, solidGroundLayer))
             {
                 playerTrail.pathQueue.Clear();
                 waypointStuckTimer = 0f;
             }
-
             else
             {
-                // Pop breadcrumbs once reached
                 while (playerTrail.pathQueue.Count > 0 &&
                        Vector2.Distance(transform.position, playerTrail.pathQueue.Peek().position) <= waypointReachRadius)
                 {
@@ -140,7 +156,6 @@ public class UnstoppableChaser : MonoBehaviour
                     waypointStuckTimer = 0f;
                 }
 
-                // Fast-skip any waypoint if snagged for more than 0.5 seconds
                 if (playerTrail.pathQueue.Count > 0)
                 {
                     waypointStuckTimer += Time.fixedDeltaTime;
@@ -160,7 +175,7 @@ public class UnstoppableChaser : MonoBehaviour
             }
         }
 
-        // 2. Rubber-banding speed: sprint faster if player gets far ahead so it can't be left behind
+        // 2. Rubber-banding speed: sprint faster if player gets far ahead
         float distanceToPlayer = Vector2.Distance(transform.position, playerTarget.position);
         float currentMoveSpeed = distanceToPlayer > catchUpDistance ? catchUpSpeed : chaseSpeed;
 
@@ -168,17 +183,32 @@ public class UnstoppableChaser : MonoBehaviour
         float deltaY = targetPos.y - transform.position.y;
         float moveDir = Mathf.Abs(deltaX) > 0.15f ? Mathf.Sign(deltaX) : 0f;
 
-        // 3. Horizontal movement
+        bool grounded = IsGrounded();
+        bool touchingWall = IsTouchingWall();
+
+        // 3. C-Pocket Escape Override: walk toward open doorway if trapped under a roof
+        if (IsUnderRoof() && touchingWall)
+        {
+            pocketEscapeDir = FindOpenExitDirection();
+        }
+        else if (!IsUnderRoof())
+        {
+            pocketEscapeDir = 0f;
+        }
+
+        if (pocketEscapeDir != 0f)
+        {
+            moveDir = pocketEscapeDir;
+        }
+
+        // 4. Apply horizontal movement
         if (wallJumpLockTimer <= 0f)
         {
             rb.linearVelocity = new Vector2(moveDir * currentMoveSpeed, rb.linearVelocity.y);
             if (moveDir != 0f) FlipToward(moveDir);
         }
 
-        bool grounded = IsGrounded();
-        bool touchingWall = IsTouchingWall();
-
-        // 4. Wall Jump inside shafts
+        // 5. Wall Jump inside shafts
         if (!grounded && touchingWall && deltaY > 0.3f && jumpTimer <= 0f)
         {
             float kickDirection = isFacingRight ? -1f : 1f;
@@ -190,15 +220,70 @@ public class UnstoppableChaser : MonoBehaviour
             return;
         }
 
-        // 5. Ground Jump
-        if (grounded && jumpTimer <= 0f)
+        // 6. Ground Jump (blocked if a solid ceiling is directly overhead)
+        bool ceilingDirectlyAbove = Physics2D.BoxCast(
+            bodyCollider.bounds.center,
+            new Vector2(bodyCollider.bounds.size.x * 1.1f, 0.1f),
+            0f,
+            Vector2.up,
+            2.5f,
+            solidGroundLayer
+        );
+
+        if (grounded && jumpTimer <= 0f && !ceilingDirectlyAbove)
         {
             if (deltaY > 0.9f || (targetRequiresJump && deltaY > 0.4f) || touchingWall)
             {
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
                 jumpTimer = jumpCooldown;
+                return;
             }
         }
+
+        // 7. Stampede Crowd Leapfrog when bunched up with other monsters
+        HandleStampedeCrowd();
+    }
+
+    private void HandleStampedeCrowd()
+    {
+        if (stampedeTimer > 0f)
+        {
+            stampedeTimer -= Time.fixedDeltaTime;
+            return;
+        }
+
+        if (!IsGrounded() || IsUnderRoof()) return;
+
+        Collider2D[] nearbyMonsters = Physics2D.OverlapCircleAll(transform.position, crowdCheckRadius, monsterLayer);
+        foreach (Collider2D otherMonster in nearbyMonsters)
+        {
+            if (otherMonster.gameObject == gameObject) continue;
+
+            float forwardBoost = isFacingRight ? 1.25f : -1.25f;
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x + forwardBoost, stampedeHopForce);
+            stampedeTimer = stampedeCooldown + Random.Range(0f, 0.4f);
+            break;
+        }
+    }
+
+    private float FindOpenExitDirection()
+    {
+        float leftDist = 10f;
+        float rightDist = 10f;
+
+        RaycastHit2D hitLeft = Physics2D.Raycast(bodyCollider.bounds.center, Vector2.left, 10f, solidGroundLayer);
+        if (hitLeft.collider != null) leftDist = hitLeft.distance;
+
+        RaycastHit2D hitRight = Physics2D.Raycast(bodyCollider.bounds.center, Vector2.right, 10f, solidGroundLayer);
+        if (hitRight.collider != null) rightDist = hitRight.distance;
+
+        return rightDist >= leftDist ? 1f : -1f;
+    }
+
+    private bool IsUnderRoof()
+    {
+        RaycastHit2D hitUp = Physics2D.Raycast(bodyCollider.bounds.center, Vector2.up, 3f, solidGroundLayer);
+        return hitUp.collider != null;
     }
 
     private void FlipToward(float dir)
@@ -233,12 +318,14 @@ public class UnstoppableChaser : MonoBehaviour
         return hit.collider != null;
     }
 
-
     private void UpdateAnimations()
     {
         if (anim == null) return;
 
-        bool grounded = currentState == MonsterState.LandingPause || (currentState == MonsterState.Chasing && IsGrounded());
+        bool grounded = currentState == MonsterState.Waiting ||
+                        currentState == MonsterState.LandingPause ||
+                        (currentState == MonsterState.Chasing && IsGrounded());
+
         float speed = currentState == MonsterState.Chasing ? Mathf.Abs(rb.linearVelocity.x) : 0f;
 
         anim.SetBool("IsGrounded", grounded);
@@ -272,22 +359,6 @@ public class UnstoppableChaser : MonoBehaviour
             }
         }
     }
-    private void OnDrawGizmos()
-    {
-        if (feetPosition != null)
-        {
-            Gizmos.color = Application.isPlaying && IsGrounded() ? Color.green : Color.red;
-            Gizmos.DrawWireSphere(feetPosition.position, groundCheckRadius);
-        }
-
-        if (Application.isPlaying && playerTrail != null && playerTrail.pathQueue.Count > 0)
-        {
-            Gizmos.color = Color.yellow;
-            Vector2 currentTarget = playerTrail.pathQueue.Peek().position;
-            Gizmos.DrawLine(transform.position, currentTarget);
-            Gizmos.DrawWireSphere(currentTarget, waypointReachRadius);
-        }
-    }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
@@ -298,5 +369,11 @@ public class UnstoppableChaser : MonoBehaviour
                 jumpscareController.TriggerMonsterJumpscare();
             }
         }
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.cyan;
+        Gizmos.DrawWireSphere(transform.position, detectionRange);
     }
 }
