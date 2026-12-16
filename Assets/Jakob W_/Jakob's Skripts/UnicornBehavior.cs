@@ -40,7 +40,7 @@ public class UnicornBehavior : MonoBehaviour
             Color ray2Color = groundInFront ? Color.green : Color.red;
             Debug.DrawRay(transform.position, new Vector2(direction, 0), ray2Color);
 
-            gapAhead = Physics2D.RaycastAll(transform.position + new Vector3(direction * scale, 1, 1), Vector2.down, 2f * scale, groundLayer).Any(hit => hit.collider is CompositeCollider2D); Debug.Log("A GAP!");
+            gapAhead = Physics2D.RaycastAll(transform.position + new Vector3(direction * scale, 1, 1), Vector2.down, 2f * scale, groundLayer).Any(hit => hit.collider is CompositeCollider2D);
             Color ray3Color = isGrounded ? Color.green : Color.red;
             Debug.DrawRay(transform.position, Vector2.down * (scale), ray3Color);
 
