@@ -45855,7 +45855,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04d0ed28cbedaa94381ad45014615d7b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlatformerMovement
-  moveSpeed: 5
+  moveSpeed: 10
   jumpHeight: 12
 --- !u!114 &1228137874
 MonoBehaviour:
@@ -46051,9 +46051,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efaa8817b4273464393a080129bf8a28, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UnicornBehavior
-  player: {fileID: 1228137878}
-  Speed: 4
-  jumpForce: 10
+  player: {fileID: 2134264634}
+  Speed: 3
+  jumpForce: 5
   scale: 3
   groundLayer:
     serializedVersion: 2
@@ -49800,7 +49800,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2134264634
 Transform:
   m_ObjectHideFlags: 0
