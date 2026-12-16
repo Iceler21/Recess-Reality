@@ -402,7 +402,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 727d634a7da6f544ca4fcc142501b449, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::VIdeoChecker
-  SceneToLoad: Flying
+  SceneToLoad: Girl
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
