@@ -14,7 +14,6 @@ public class UnicornBehavior : MonoBehaviour
     private bool isGrounded;
     private bool shouldJump;
     private bool groundInFront;
-    private bool gapAhead;
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -40,13 +39,9 @@ public class UnicornBehavior : MonoBehaviour
             Color ray2Color = groundInFront ? Color.green : Color.red;
             Debug.DrawRay(transform.position, new Vector2(direction, 0), ray2Color);
 
-            gapAhead = Physics2D.RaycastAll(transform.position + new Vector3(direction * scale, 1, 1), Vector2.down, 2f * scale, groundLayer).Any(hit => hit.collider is CompositeCollider2D);
-            Color ray3Color = isGrounded ? Color.green : Color.red;
-            Debug.DrawRay(transform.position, Vector2.down * (scale), ray3Color);
-
             RaycastHit2D platformAbove = Physics2D.Raycast(transform.position, Vector2.up, 3f * scale, groundLayer);
 
-            if (!groundInFront || !gapAhead)
+            if (!groundInFront)
             {
                 shouldJump = true;
             }
