@@ -23,6 +23,7 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float wallCheckRadius = 0.3f;
     [SerializeField] private LayerMask groundLayer;
 
+    private SpriteRenderer sr;
     private Rigidbody2D rb;
     private Animator anim;
 
@@ -37,6 +38,7 @@ public class PlayerMovement : MonoBehaviour
     {
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
+        sr = GetComponent<SpriteRenderer>();
     }
 
     private void Update()
@@ -109,10 +111,7 @@ public class PlayerMovement : MonoBehaviour
 
             if ((isFacingRight && jumpDirection < 0f) || (!isFacingRight && jumpDirection > 0f))
             {
-                isFacingRight = !isFacingRight;
-                Vector3 localScale = transform.localScale;
-                localScale.x *= -1f;
-                transform.localScale = localScale;
+                ApplyFlip(!isFacingRight);
             }
         }
         // 2. Ground jump (fixed height every press)
@@ -166,10 +165,20 @@ public class PlayerMovement : MonoBehaviour
     {
         if ((isFacingRight && moveInput.x < -0.1f) || (!isFacingRight && moveInput.x > 0.1f))
         {
-            isFacingRight = !isFacingRight;
-            Vector3 localScale = transform.localScale;
-            localScale.x *= -1f;
-            transform.localScale = localScale;
+            ApplyFlip(!isFacingRight);
+        }
+    }
+
+    private void ApplyFlip(bool faceRight)
+    {
+        isFacingRight = faceRight;
+        sr.flipX = !isFacingRight;
+
+        if (wallCheck != null)
+        {
+            Vector3 wallPos = wallCheck.localPosition;
+            wallPos.x = Mathf.Abs(wallPos.x) * (isFacingRight ? 1f : -1f);
+            wallCheck.localPosition = wallPos;
         }
     }
 }
