@@ -6124,7 +6124,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WarpSceneTransition
   postProcessVolume: {fileID: 368419135}
-  nextSceneName: Flying
+  nextSceneName: Opening
   defaultIntensity: 0
   defaultScale: 1
   transitionDuration: 1
