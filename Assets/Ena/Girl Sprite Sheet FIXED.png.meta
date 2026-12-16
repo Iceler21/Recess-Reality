@@ -63,7 +63,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 25
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -138,15 +138,15 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Girl Sprite Sheet FIXED_0
+      name: Idle
       rect:
         serializedVersion: 2
-        x: 1
-        y: 66
-        width: 27
-        height: 27
+        x: 0
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -160,15 +160,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Girl Sprite Sheet FIXED_1
+      name: Crouch
       rect:
         serializedVersion: 2
-        x: 33
-        y: 66
-        width: 27
-        height: 26
+        x: 32
+        y: 64
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -182,15 +182,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Girl Sprite Sheet FIXED_2
+      name: Walk 1
       rect:
         serializedVersion: 2
-        x: 1
-        y: 34
-        width: 27
-        height: 27
+        x: 0
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -204,15 +204,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Girl Sprite Sheet FIXED_3
+      name: Walk 2
       rect:
         serializedVersion: 2
-        x: 33
-        y: 34
-        width: 27
-        height: 27
+        x: 32
+        y: 32
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -226,15 +226,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Girl Sprite Sheet FIXED_4
+      name: Jump
       rect:
         serializedVersion: 2
-        x: 1
-        y: 2
-        width: 27
-        height: 26
+        x: 0
+        y: 0
+        width: 32
+        height: 32
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -251,7 +251,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: b4f58857aafb33e43801d09a6b8b429b
     internalID: 0
     vertices: []
     indices: 
@@ -259,13 +259,15 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":3.0},"gridSpriteSize":{"x":32.0,"y":32.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Girl Sprite Sheet FIXED_0: 5097176700677924050
-      Girl Sprite Sheet FIXED_1: -4874894497547831532
-      Girl Sprite Sheet FIXED_2: -2707582730312003320
-      Girl Sprite Sheet FIXED_3: 4609482675540030444
-      Girl Sprite Sheet FIXED_4: 1055892954795372329
+      Crouch: -4874894497547831532
+      Idle: 5097176700677924050
+      Jump: 1055892954795372329
+      Walk 1: -2707582730312003320
+      Walk 2: 4609482675540030444
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
