@@ -1,4 +1,6 @@
+using System.Linq;
 using UnityEngine;
+using UnityEngine.Tilemaps;
 
 public class UnicornBehavior : MonoBehaviour
 {
@@ -11,7 +13,8 @@ public class UnicornBehavior : MonoBehaviour
     private Rigidbody2D rb;
     private bool isGrounded;
     private bool shouldJump;
-  
+    private bool groundInFront;
+    private bool gapAhead;
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -19,7 +22,11 @@ public class UnicornBehavior : MonoBehaviour
 
     void Update()
     {
-        isGrounded = Physics2D.Raycast(transform.position, Vector2.down, 0.5f * scale, groundLayer);
+        Vector2 boxsize = new Vector2(3f * scale, 0.1f);
+        isGrounded = Physics2D.BoxCastAll(transform.position, boxsize, 0f, Vector2.down, 1f * scale, groundLayer).Any(hit => hit.collider is CompositeCollider2D);
+
+        Color rayColor = isGrounded ? Color.green : Color.red;
+        Debug.DrawRay(transform.position, Vector2.down * (1f * scale), rayColor);
 
         float direction = Mathf.Sign(player.position.x - transform.position.x);  //Note line for future possible edits
 
@@ -29,13 +36,17 @@ public class UnicornBehavior : MonoBehaviour
         {
             rb.linearVelocity = new Vector2(direction * Speed, rb.linearVelocity.y);
 
-            RaycastHit2D groundInFront = Physics2D.Raycast(transform.position, new Vector2(direction, 0), scale, groundLayer);
+            groundInFront = Physics2D.RaycastAll(transform.position, new Vector2(direction, 0), scale, groundLayer).Any(hit => hit.collider is CompositeCollider2D);
+            Color ray2Color = groundInFront ? Color.green : Color.red;
+            Debug.DrawRay(transform.position, new Vector2(direction, 0), ray2Color);
 
-            RaycastHit2D gapAhead = Physics2D.Raycast(transform.position + new Vector3(direction * scale, 0, 0), Vector2.down, 2f * scale, groundLayer); Debug.Log("A GAP!");
+            gapAhead = Physics2D.RaycastAll(transform.position + new Vector3(direction * scale, 1, 1), Vector2.down, 2f * scale, groundLayer).Any(hit => hit.collider is CompositeCollider2D); Debug.Log("A GAP!");
+            Color ray3Color = isGrounded ? Color.green : Color.red;
+            Debug.DrawRay(transform.position, Vector2.down * (scale), ray3Color);
 
             RaycastHit2D platformAbove = Physics2D.Raycast(transform.position, Vector2.up, 3f * scale, groundLayer);
 
-            if (!groundInFront.collider || !gapAhead.collider)
+            if (!groundInFront || !gapAhead)
             {
                 shouldJump = true;
             }
