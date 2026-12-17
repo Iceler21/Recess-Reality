@@ -6,8 +6,9 @@ TestProceduralGeneration : MonoBehaviour
 {
     [SerializeField] int width, height, Range;
     [SerializeField] GameObject[] Rooms;
+    [SerializeField] GameObject[] Stuf;
     [SerializeField] Transform Grid;
-
+    
     void Awake()
     {
         Grid sceneGrid = FindAnyObjectByType<Grid>();
@@ -49,7 +50,32 @@ TestProceduralGeneration : MonoBehaviour
         Debug.Log("Its hitting");
 
         GameObject playerObj = GameObject.FindWithTag("Player");
+        spawnStuf();
     }
-    
-    
+    void spawnStuf()
+    {
+
+
+        Vector3 SpawnPosition = transform.position + new Vector3(Range * width, 5f, 1f);
+
+        int currentDifficulty = 0;
+        GameObject playerObj = GameObject.FindWithTag("Player");
+        if (playerObj != null)
+        {
+            counter playerCounterComponent = playerObj.GetComponent<counter>();
+            if (playerCounterComponent != null)
+            {
+                currentDifficulty = playerCounterComponent.kingkong;
+            }
+        }
+
+        int spawnAmount = 1 + (currentDifficulty / 2);
+        for (int i = 0; i < spawnAmount; i++)
+        {
+            var element = Stuf[Random.Range(0, Stuf.Length)];
+            Instantiate(element, SpawnPosition, Quaternion.identity);
+        }
+    }
+
+
 }

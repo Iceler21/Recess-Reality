@@ -5426,6 +5426,11 @@ MonoBehaviour:
   - {fileID: 6887171024845470823, guid: ead12509bbf2a2c40b89584f9d63dbf5, type: 3}
   - {fileID: 4755289605292918055, guid: a140941548d1c8d4595c07a00dd0bbe2, type: 3}
   - {fileID: 8760381853011926671, guid: fd7a56db7ebf012498081aff79c84411, type: 3}
+  Stuf:
+  - {fileID: 8327112479665603237, guid: ef2e041e1d1bf324d99f083b78a0782b, type: 3}
+  - {fileID: 2701281355785401386, guid: 4dae61eaa0140e4438883b0aaa349f31, type: 3}
+  - {fileID: 419152829569189523, guid: 9b6211c23d058f24893a1111f94ebe23, type: 3}
+  - {fileID: 4389272584184212179, guid: a61b10f3ce4e5fb4da6e3971fd052453, type: 3}
   Grid: {fileID: 0}
 --- !u!50 &-1409095331429326330
 Rigidbody2D:
