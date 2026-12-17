@@ -2081,11 +2081,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5169153019989649208, guid: 4dae61eaa0140e4438883b0aaa349f31, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -242.66913
+      value: -244.02
       objectReference: {fileID: 0}
     - target: {fileID: 5169153019989649208, guid: 4dae61eaa0140e4438883b0aaa349f31, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 93.85168
+      value: 94.25
       objectReference: {fileID: 0}
     - target: {fileID: 5169153019989649208, guid: 4dae61eaa0140e4438883b0aaa349f31, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -2103,8 +2103,7 @@ PrefabInstance:
       propertyPath: m_IsTrigger
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 2807143391380285620, guid: 4dae61eaa0140e4438883b0aaa349f31, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -2467,11 +2466,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 13585789427665808, guid: a61b10f3ce4e5fb4da6e3971fd052453, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -237.1595
+      value: -240.84
       objectReference: {fileID: 0}
     - target: {fileID: 13585789427665808, guid: a61b10f3ce4e5fb4da6e3971fd052453, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 96.11591
+      value: 94.33
       objectReference: {fileID: 0}
     - target: {fileID: 13585789427665808, guid: a61b10f3ce4e5fb4da6e3971fd052453, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -2489,8 +2488,7 @@ PrefabInstance:
       propertyPath: m_Name
       value: makeup mascara wand sprite sheet_1
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: -815632952377835139, guid: a61b10f3ce4e5fb4da6e3971fd052453, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -3106,11 +3104,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8490609353251233395, guid: 9b6211c23d058f24893a1111f94ebe23, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -233.0084
+      value: -238.68
       objectReference: {fileID: 0}
     - target: {fileID: 8490609353251233395, guid: 9b6211c23d058f24893a1111f94ebe23, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 95.28569
+      value: 94.64
       objectReference: {fileID: 0}
     - target: {fileID: 8490609353251233395, guid: 9b6211c23d058f24893a1111f94ebe23, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -3124,8 +3122,7 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: -4888451658318361260, guid: 9b6211c23d058f24893a1111f94ebe23, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -3835,6 +3832,7 @@ GameObject:
   - component: {fileID: 1592997233}
   - component: {fileID: 1592997236}
   - component: {fileID: 1592997237}
+  - component: {fileID: 1592997238}
   m_Layer: 0
   m_Name: Player
   m_TagString: Player
@@ -4163,6 +4161,28 @@ MonoBehaviour:
   m_DefaultActionMap: Player
   m_SplitScreenIndex: -1
   m_Camera: {fileID: 0}
+--- !u!95 &1592997238
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1592997230}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: af1de188c69c1cb429db3864d60d90b4, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1607355321
 GameObject:
   m_ObjectHideFlags: 0
@@ -4580,11 +4600,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7501044145181495121, guid: ef2e041e1d1bf324d99f083b78a0782b, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: -249.61278
+      value: -247.25
       objectReference: {fileID: 0}
     - target: {fileID: 7501044145181495121, guid: ef2e041e1d1bf324d99f083b78a0782b, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 93.474304
+      value: 94.59
       objectReference: {fileID: 0}
     - target: {fileID: 7501044145181495121, guid: ef2e041e1d1bf324d99f083b78a0782b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -4602,8 +4622,7 @@ PrefabInstance:
       propertyPath: m_Name
       value: makeup brush sprite sheet_0
       objectReference: {fileID: 0}
-    m_RemovedComponents:
-    - {fileID: 8226725600799915426, guid: ef2e041e1d1bf324d99f083b78a0782b, type: 3}
+    m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
