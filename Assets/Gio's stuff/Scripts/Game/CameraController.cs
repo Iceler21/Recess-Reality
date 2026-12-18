@@ -68,4 +68,9 @@ public class CameraController : MonoBehaviour
             isFocusingPlatform = true;
         }
     }
+    public void ReleasePlatformFocus()
+    {
+        platformShotDown = true;
+        isFocusingPlatform = false;
+    }
 }
