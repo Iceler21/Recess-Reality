@@ -2,43 +2,70 @@ using UnityEngine;
 
 public class CameraController : MonoBehaviour
 {
-    public GameObject target;
-    public float cameraSpeed = 5f;
-    public bool enableZoom = true; // Adds the checkbox in the Inspector
-    public Vector3 camOffset = new Vector3(0f, 0f, -10f);
+    public Transform player;
+    public Transform platformTarget; // Drag RopeAnchor here
+    public float defaultZ = -12f;    // Adjust this in the Inspector (more negative = zoomed out)
+    public float smoothSpeed = 5f;
+    public float zoomSpeed = 4f;
+    public float padding = 2.5f;
 
-    private float zoom;
     private Camera cam;
-    private float zoomMultiplier = 4f;
-    private float minZoom = 2f;
-    private float maxZoom = 8f;
-    private float velocity = 0f;
-    private float smoothTime = 0.25f;
+    private bool isFocusingPlatform;
+    private bool platformShotDown;
 
-    void Start()
+    private void Awake()
     {
         cam = GetComponent<Camera>();
-        zoom = cam.orthographicSize;
-    }
-
-    void Update()
-    {
-        if (!enableZoom) return; // Stops zoom logic when unchecked
-
-        float scroll = Input.GetAxis("Mouse ScrollWheel");
-        zoom -= scroll * zoomMultiplier;
-        zoom = Mathf.Clamp(zoom, minZoom, maxZoom);
-        cam.orthographicSize = Mathf.SmoothDamp(cam.orthographicSize, zoom, ref velocity, smoothTime);
-    }
-
-    void LateUpdate()
-    {
-        if (target != null)
+        if (cam == null)
         {
-            Vector3 desiredPosition = target.transform.position + camOffset;
-            desiredPosition.z = -10f; // Prevents the camera from ever moving onto the Z=0 sprite plane
+            cam = Camera.main;
+        }
+    }
 
-            transform.position = Vector3.Lerp(transform.position, desiredPosition, Time.deltaTime * cameraSpeed);
+    private void LateUpdate()
+    {
+        if (player == null || cam == null) return;
+
+        // Once RopeAnchor is destroyed by SnapRope(), lock back onto the player forever
+        if (isFocusingPlatform && !platformShotDown && platformTarget == null)
+        {
+            platformShotDown = true;
+            isFocusingPlatform = false;
+        }
+
+        Vector3 targetPos;
+
+        if (isFocusingPlatform && !platformShotDown && platformTarget != null)
+        {
+            Vector2 midpoint = (player.position + platformTarget.position) * 0.5f;
+
+            float verticalHalf = Mathf.Abs(player.position.y - platformTarget.position.y) * 0.5f + padding;
+            float horizontalHalf = (Mathf.Abs(player.position.x - platformTarget.position.x) * 0.5f + padding) / cam.aspect;
+            float requiredHalfHeight = Mathf.Max(verticalHalf, horizontalHalf);
+
+            float tanHalfFov = Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad);
+            float requiredDistance = requiredHalfHeight / tanHalfFov;
+
+            // Pull further back (more negative Z) than defaultZ if needed
+            float targetZ = Mathf.Min(defaultZ, -requiredDistance);
+            targetPos = new Vector3(midpoint.x, midpoint.y, targetZ);
+        }
+        else
+        {
+            targetPos = new Vector3(player.position.x, player.position.y, defaultZ);
+        }
+
+        float newX = Mathf.Lerp(transform.position.x, targetPos.x, smoothSpeed * Time.deltaTime);
+        float newY = Mathf.Lerp(transform.position.y, targetPos.y, smoothSpeed * Time.deltaTime);
+        float newZ = Mathf.Lerp(transform.position.z, targetPos.z, zoomSpeed * Time.deltaTime);
+        transform.position = new Vector3(newX, newY, newZ);
+    }
+
+    public void EnterPitFocus()
+    {
+        if (!platformShotDown && platformTarget != null)
+        {
+            isFocusingPlatform = true;
         }
     }
 }
